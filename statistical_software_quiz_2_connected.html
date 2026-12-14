@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intermediate Quiz - Statistical Software Packages</title>
+
+<style>
+:root {
+  --primary-bg: #090d16;
+  --card-bg: rgba(15, 23, 42, 0.85);
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #00e5ff;
+  --success: #22c55e;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+
+body{
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 0;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.flash-alert {
+    animation: flash 0.4s alternate infinite;
+}
+@keyframes flash {
+    from { background: black; }
+    to { background: transparent; }
+}
+
+/* =====================================================
+   PRINT / PDF STYLES: ELEGANT BUSINESS CERTIFICATE
+===================================================== */
+#certificatePrintArea {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+    body * {
+        visibility: hidden !important;
+    }
+    #certificatePrintArea, #certificatePrintArea * {
+        visibility: visible !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 25px !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 18px !important;
+        background: #f4f1e9 !important;
+        color: #13233b !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .cert-frame {
+        height: 100% !important;
+        box-sizing: border-box !important;
+        padding: 25px 42px 20px !important;
+        border: 2px solid #b99a56 !important;
+        outline: 1px solid #13233b !important;
+        outline-offset: -9px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        text-align: center !important;
+        background: #fffdf8 !important;
+        position: relative !important;
+        overflow: hidden !important;
+        isolation: isolate !important;
+    }
+    .cert-watermark {
+        position: absolute !important;
+        right: 60px !important;
+        top: 115px !important;
+        z-index: -1 !important;
+        color: rgba(185,154,86,.08) !important;
+        font-family: Georgia, serif !important;
+        font-size: 180px !important;
+        font-weight: 800 !important;
+        letter-spacing: -12px !important;
+    }
+    .cert-topline, .cert-bottomline {
+        width: 100% !important;
+        color: #8a713d !important;
+        font-size: 8px !important;
+        font-weight: 700 !important;
+        letter-spacing: 2.2px !important;
+    }
+    .cert-header {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 17px !important;
+        padding: 8px 0 14px !important;
+        border-bottom: 1px solid #ded5c3 !important;
+    }
+    .cert-logo { height: 58px !important; width: auto !important; }
+    .cert-header-copy { text-align: left !important; }
+    .cert-inst-title {
+        font-family: Georgia, serif !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        color: #13233b !important;
+        letter-spacing: .3px !important;
+    }
+    .cert-subtitle {
+        margin-top: 4px !important;
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .6px !important;
+        text-transform: uppercase !important;
+    }
+    .cert-subject-mark {
+        margin-left: auto !important;
+        border-left: 2px solid #b99a56 !important;
+        padding-left: 12px !important;
+        color: #13233b !important;
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        letter-spacing: 1.5px !important;
+        font-weight: 800 !important;
+        text-align: left !important;
+    }
+    .cert-title-area { margin-top: 4px !important; }
+    .cert-eyebrow {
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 800 !important;
+        letter-spacing: 3px !important;
+    }
+    .cert-main-title {
+        margin-top: 6px !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .cert-rule {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin: 7px auto 9px !important;
+    }
+    .cert-rule span { display: block !important; width: 75px !important; border-top: 1px solid #b99a56 !important; }
+    .cert-diamond { color: #b99a56 !important; font-size: 9px !important; }
+    .cert-recipient-label {
+        color: #667085 !important;
+        font-size: 9px !important;
+        letter-spacing: 3px !important;
+        font-weight: 700 !important;
+    }
+    .cert-student-name {
+        display: inline-block !important;
+        min-width: 360px !important;
+        margin: 5px 0 7px !important;
+        padding: 0 20px 4px !important;
+        border-bottom: 1px solid #b99a56 !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-style: italic !important;
+        font-weight: 700 !important;
+    }
+    .cert-meta-info {
+        color: #667085 !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .meta-divider { color: #b99a56 !important; padding: 0 7px !important; }
+    .cert-body {
+        max-width: 790px !important;
+        margin: 5px 0 !important;
+        color: #455166 !important;
+        font-size: 11px !important;
+        line-height: 1.65 !important;
+    }
+    .cert-body strong { color: #13233b !important; }
+    .cert-score-card {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 35px !important;
+        padding: 10px 35px !important;
+        border: 1px solid #ded5c3 !important;
+        border-top: 2px solid #b99a56 !important;
+        background: #f8f5ed !important;
+    }
+    .cert-score-item { display: flex !important; flex-direction: column !important; gap: 3px !important; color: #13233b !important; }
+    .cert-score-label { font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.2px !important; color: #667085 !important; }
+    .cert-score-val { font-family: Georgia, serif !important; font-size: 23px !important; font-weight: 700 !important; color: #13233b !important; }
+    .cert-score-val small { font-family: "Segoe UI", sans-serif !important; font-size: 11px !important; color: #8a713d !important; }
+    .cert-score-divider { height: 36px !important; border-left: 1px solid #d6c9ae !important; }
+    .cert-footer-grid {
+        width: 100% !important;
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: space-between !important;
+        gap: 25px !important;
+        padding: 0 20px !important;
+        margin-top: 4px !important;
+    }
+    .cert-date-block { color: #455166 !important; text-align: left !important; font-size: 9px !important; line-height: 1.65 !important; }
+    .cert-date-block strong { color: #13233b !important; }
+    .cert-footer-label { margin-bottom: 4px !important; color: #8a713d !important; font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.4px !important; }
+    .cert-signature-block { min-width: 280px !important; text-align: center !important; }
+    .cert-signature-script {
+        margin: 0 auto -2px !important;
+        color: #173f73 !important;
+        font-family: "Brush Script MT", "Segoe Script", cursive !important;
+        font-size: 27px !important;
+        font-style: italic !important;
+        font-weight: 600 !important;
+        transform: rotate(-5deg) !important;
+    }
+    .cert-signature-line { width: 250px !important; margin: 4px auto !important; border-top: 1px solid #13233b !important; }
+    .cert-teacher-name { color: #13233b !important; font-size: 10px !important; font-weight: 800 !important; }
+    .cert-teacher-title { margin-top: 3px !important; color: #667085 !important; font-size: 8px !important; letter-spacing: .7px !important; text-transform: uppercase !important; }
+
+    /* Force the certificate to occupy exactly one A4 landscape page. */
+    html, body {
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+    #certificatePrintArea {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        max-height: 210mm !important;
+        padding: 8mm !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        page-break-before: avoid !important;
+        page-break-after: avoid !important;
+        break-before: avoid-page !important;
+        break-after: avoid-page !important;
+    }
+    .cert-frame {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        padding: 18px 34px 14px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid-page !important;
+    }
+    .cert-signature-block {
+        min-width: 280px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        text-align: center !important;
+    }
+    .cert-signature-script {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        line-height: 1.05 !important;
+        margin: 0 auto -2px !important;
+        transform: rotate(-5deg) !important;
+        transform-origin: center center !important;
+    }
+    .cert-signature-line { display: block !important; margin: 4px auto !important; } 
+}
+
+/* FULLSCREEN OVERLAY ON OPEN */
+#startModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(9, 13, 22, 0.96);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+#startModalOverlay h2 {
+    color: var(--accent);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+#startModalOverlay p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 24px;
+    max-width: 550px;
+    line-height: 1.5;
+}
+.btn-start-exam {
+    padding: 16px 36px;
+    font-size: 18px;
+    font-weight: bold;
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px var(--accent-glow);
+    transition: all 0.3s ease;
+}
+.btn-start-exam:hover {
+    background: #7dd3fc;
+    transform: scale(1.05);
+}
+
+/* ACTIONS BAR */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 36px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+}
+.home-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: rgba(30, 41, 59, 0.6);
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+.home-btn:hover {
+    background: var(--accent);
+    color: #0f172a;
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.header{
+    text-align:center;
+    padding:20px 20px 10px;
+    background: rgba(9, 13, 22, 0.8);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    margin-bottom: 20px;
+}
+.header img{height:90px; width:auto; filter: drop-shadow(0 0 10px var(--accent-glow));}
+.header h1{color: var(--accent); font-size: 24px; font-weight: 700; margin-top: 8px;}
+.header h2{color: var(--text-main); font-size: 18px; font-weight: 500;}
+.header h3{color: var(--text-muted); font-size: 14px; font-weight: 400;}
+
+.timer{
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:20px;
+    color: var(--accent);
+    background: rgba(15, 23, 42, 0.9);
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+.timer-wrapper{text-align:center;}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+    background: var(--card-bg);
+    padding:28px;
+    border-radius:16px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
+}
+
+.info-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:28px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.info-table td{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:10px 12px;
+    font-size: 14px;
+}
+.info-table td.label{
+    font-weight:bold;
+    background:rgba(0, 229, 255, 0.12);
+    width:18%;
+    color: var(--accent);
+}
+.info-table input{
+    width:98%;
+    padding:6px 10px;
+    background:rgba(255,255,255,0.95);
+    border:1px solid var(--border-color);
+    border-radius:4px;
+    color:#0f172a;
+    font-size:14px;
+    font-weight: 500;
+}
+
+.section-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.passage-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    padding-bottom: 12px;
+}
+
+.passage-header h3 {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.passage-img-container {
+    text-align: center;
+    margin: 16px 0;
+}
+
+.passage-img {
+    width: 100%;
+    max-width: 750px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.reading-passage-text p {
+    color: var(--text-main);
+    line-height: 1.7;
+    margin-bottom: 12px;
+    font-size: 15px;
+    text-align: justify;
+}
+
+/* SIDE BY SIDE GRID CONTAINER FOR QUESTIONS */
+.questions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+@media (max-width: 768px) {
+    .questions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.question{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:16px;
+    margin-bottom: 0;
+    border-radius:8px;
+    background:rgba(15, 23, 42, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.question-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.choice{
+    padding:10px 14px;
+    margin:6px 0;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:6px;
+    cursor:pointer;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 14.5px;
+}
+.choice:hover{
+    background:rgba(56, 189, 248, 0.2);
+    border-color: var(--accent);
+}
+.choice.selected{
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:bold;
+    border-color:#38bdf8;
+}
+
+/* Locked state after choosing an answer */
+.question.locked .choice {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+.question.locked .choice.selected {
+    opacity: 1;
+}
+
+button{
+    padding:12px 28px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    margin:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition: all 0.25s ease;
+}
+.btn-submit{background:var(--accent);color:#090d16}
+.btn-submit:hover{background:#7dd3fc; box-shadow: 0 0 15px var(--accent-glow);}
+.btn-print{background:var(--success);color:#fff}
+.btn-print:hover{background:#16a34a}
+
+/* RETAKE POPUP MODAL */
+#retakeModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.modal-card {
+    background: #0f172a;
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 30px var(--accent-glow);
+}
+.modal-card h3 {
+    color: var(--accent);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+.modal-card p {
+    color: var(--text-main);
+    font-size: 16px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+.btn-modal-yes {
+    background: var(--accent);
+    color: #0f172a;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+.btn-modal-no {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid #aaa;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(9, 13, 22, 0.95);
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-top: auto;
+}
+footer strong {
+    color: var(--accent);
+}
+
+/* SECURITY WARNING OVERLAY */
+#securityOverlay{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    animation:blink 0.6s infinite;
+}
+
+#securityOverlay h1{
+    color:#fff;
+    font-size:36px;
+    text-align:center;
+    line-height: 1.4;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.2;}
+    100%{opacity:1;}
+}
+
+.freeze *{
+    pointer-events:none !important;
+}
+
+#result{
+    text-align:center;
+    font-size:20px;
+    margin-top:24px;
+    padding:20px;
+    background:rgba(0,229,255,0.1);
+    border-radius:10px;
+    border:1px solid var(--border-color);
+    display:none;
+}
+</style>
+</head>
+
+<body
+oncopy="return false"
+oncut="return false"
+onpaste="return false"
+oncontextmenu="return false"
+ondragstart="return false"
+onselectstart="return false">
+
+<!-- START OVERLAY TO INITIATE FULLSCREEN -->
+<div id="startModalOverlay">
+    <h2>STATISTICAL SOFTWARE PACKAGES — INTERMEDIATE LEVEL</h2>
+    <p>Chumphon Vocational College — General Relations Department<br>Statistical Software Packages (21910-2020)<br><strong>Intermediate Level · 60 Questions</strong></p>
+    <button class="btn-start-exam" onclick="startExamFullscreen()">Click Here to Begin Quiz</button>
+</div>
+
+<!-- ACTION BAR WITH INDEX HOME BUTTON -->
+<div class="actions-bar">
+    <a href="index.html" class="home-btn">🏠 Home</a>
+    <div style="font-size: 13px; color: var(--text-muted);">
+        Subject: <strong style="color: var(--accent);">Statistical Software Packages (21910-2020)</strong>
+    </div>
+</div>
+
+<div class="header">
+    <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" alt="Chumphon Vocational College Logo">
+    <h1>STATISTICAL SOFTWARE PACKAGES</h1>
+    <h2>Chumphon Vocational College</h2>
+    <h3>General Relations Department · Intermediate Assessment</h3>
+</div>
+
+<div class="timer-wrapper">
+    <div class="timer" id="timer">Time Remaining: 60:00</div>
+</div>
+
+<div class="container">
+
+<table class="info-table">
+<tr>
+    <td class="label">Course Title</td>
+    <td><input value="Statistical Software Packages" readonly></td>
+    <td class="label">Course Code</td>
+    <td><input value="21910-2020" readonly></td>
+</tr>
+<tr>
+    <td class="label">Group Code</td>
+    <td><input value="672191005" readonly></td>
+    <td class="label">Section</td>
+    <td><input value="Voc. 3/5 Digital Business (MEP)" readonly></td>
+</tr>
+<tr>
+    <td class="label">Schedule & Room</td>
+    <td><input value="Monday 10:00 - 12:00 & Wednesday 08:00 - 10:00 (Room 1021)" readonly></td>
+    <td class="label">Instructor</td>
+    <td><input value="Mr. Jose Cer Gapay Bundalian" readonly></td>
+</tr>
+<tr>
+    <td class="label">Student Name</td>
+    <td><input id="studentName" placeholder="Enter full name"></td>
+    <td class="label">Student ID Number</td>
+    <td><input id="studentId" placeholder="Enter Student ID"></td>
+</tr>
+</table>
+
+<div id="questions"></div>
+
+<div style="text-align:center">
+    <button class="btn-submit" onclick="submitExam()">Submit Quiz</button>
+    <button class="btn-print" onclick="triggerCertificatePrint()">Save PDF / Print Certificate</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<!-- ELEGANT BUSINESS ENGLISH ACADEMIC CERTIFICATE -->
+<div id="certificatePrintArea">
+    <div class="cert-frame">
+        <div class="cert-watermark" aria-hidden="true">EC</div>
+        <div class="cert-topline">CHUMPHON VOCATIONAL COLLEGE</div>
+        <div class="cert-header">
+            <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" class="cert-logo" alt="Chumphon Vocational College Logo">
+            <div class="cert-header-copy">
+                <div class="cert-inst-title">Chumphon Vocational College</div>
+                <div class="cert-subtitle">General Relations Department · Digital Business (MEP)</div>
+            </div>
+            <div class="cert-subject-mark">STATISTICAL<br>SOFTWARE</div>
+        </div>
+
+        <div class="cert-title-area">
+            <div class="cert-eyebrow">INTERMEDIATE QUIZ ASSESSMENT RECORD</div>
+            <div class="cert-main-title">Certificate of Achievement</div>
+            <div class="cert-rule"><span></span><span class="cert-diamond">◆</span><span></span></div>
+            <div class="cert-recipient-label">PRESENTED TO</div>
+            <div class="cert-student-name" id="certStudentName">Student Name</div>
+            <div class="cert-meta-info">STUDENT ID: <span id="certStudentId">—</span> <span class="meta-divider">|</span> SECTION: Voc. 3/5 Digital Business (MEP)</div>
+        </div>
+
+        <div class="cert-body">
+            In recognition of the student's performance in the <strong>Quiz Intermediate Level</strong> for
+            <strong>Statistical Software Packages (21910-2020)</strong>, assessing intermediate skills in data preparation, descriptive statistics, spreadsheet analysis, statistical calculations, chart interpretation, and evidence-based reporting.
+        </div>
+
+        <div class="cert-score-card">
+            <div class="cert-score-item">
+                <span class="cert-score-label">EXAMINATION SCORE</span>
+                <span class="cert-score-val"><span id="certRawScore">0</span><small> / 60</small></span>
+            </div>
+            <div class="cert-score-divider"></div>
+            <div class="cert-score-item">
+                <span class="cert-score-label">WEIGHTED QUIZ GRADE</span>
+                <span class="cert-score-val"><span id="certWeightedScore">0.00</span><small> / 2.5</small></span>
+            </div>
+        </div>
+
+        <div class="cert-footer-grid">
+            <div class="cert-date-block">
+                <div class="cert-footer-label">ASSESSMENT DETAILS</div>
+                <strong>Course:</strong> Statistical Software Packages<br>
+                <strong>Course Code:</strong> 21910-2020<br>
+                <strong>Date Issued:</strong> <span id="certDate">October 22, 2026</span><br>
+                <strong>Location:</strong> Chumphon, Thailand
+            </div>
+
+            <div class="cert-signature-block">
+                <div class="cert-signature-script" aria-label="Stylized signature">J. C. G. Bundalian</div>
+                <div class="cert-signature-line"></div>
+                <div class="cert-teacher-name">Mr. Jose Cer Gapay Bundalian</div>
+                <div class="cert-teacher-title">Course Instructor · Statistical Software Packages</div>
+            </div>
+        </div>
+        <div class="cert-bottomline">STATISTICS · DATA MANAGEMENT · SPSS · EXCEL</div>
+    </div>
+</div>
+
+<!-- POPUP MODAL FOR RETAKE QUESTION -->
+<div id="retakeModalOverlay">
+    <div class="modal-card">
+        <h3>Examination Recorded</h3>
+        <p>Your score has been successfully recorded.<br><br><strong>Would you like to take the test again?</strong></p>
+        <div class="modal-actions">
+            <button class="btn-modal-yes" onclick="retakeExamWithoutRestrictions()">Yes (Retake)</button>
+            <button class="btn-modal-no" onclick="closeRetakeModal()">No (Close)</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 <strong>Chumphon Vocational College</strong> — General Relations Department &mdash; All Rights Reserved.</p>
+</footer>
+
+<script>
+let restrictionsActive = true;
+let examSubmitted = false;
+
+/* START EXAM AND ENTER FULLSCREEN AUTOMATICALLY */
+function startExamFullscreen() {
+    document.getElementById("startModalOverlay").style.display = "none";
+    requestFullscreenMode();
+}
+
+function requestFullscreenMode() {
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+    } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+    } else if (el.msRequestFullscreen) {
+        el.msRequestFullscreen();
+    }
+}
+
+// Automatically trigger on page load
+window.addEventListener("DOMContentLoaded", () => {
+    requestFullscreenMode();
+});
+
+// ESC KEY IS UNRESTRICTED
+document.addEventListener('keydown', function(e){
+    if (!restrictionsActive) return;
+    
+    // Ctrl key security block (Copy/Paste/Print/Save)
+    if(e.ctrlKey && ['c','v','p','C','V','P','s','u','x'].includes(e.key)){
+        e.preventDefault();
+        alert("Copying, pasting, saving, and printing shortcuts are disabled.");
+    }
+});
+
+// Detect PrintScreen
+document.addEventListener('keyup', function(e){
+    if (!restrictionsActive) return;
+    if(e.key === "PrintScreen" || e.keyCode === 44){
+        alert("Screenshots are not allowed!");
+        document.body.classList.add("flash-alert");
+        setTimeout(()=>document.body.classList.remove("flash-alert"),2000);
+    }
+});
+
+// Warn on blur
+window.addEventListener('blur', function(){
+    if (!restrictionsActive) return;
+    alert("Do not leave the exam window!");
+});
+</script>
+
+<script>
+let timeLeft=3600;
+setInterval(()=>{
+    let m=Math.floor(timeLeft/60);
+    let s=timeLeft%60;
+    document.getElementById("timer").textContent=
+    `Time Remaining: ${m}:${s.toString().padStart(2,"0")}`;
+    if(timeLeft > 0) timeLeft--;
+},1000);
+
+// Questions Array
+const questions = [
+    {
+        "type": "section",
+        "title": "Topic 1: Applied Statistical Software and Data Analysis",
+        "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
+        "paragraphs": [
+            "Statistical software supports data cleaning, analysis, interpretation, and reporting. Selecting an appropriate tool depends on the research question, data structure, and required analysis."
+        ]
+    },
+    {
+        "q": "1. A researcher imports 500 survey records. Several rows contain blank respondent IDs. What should be done before calculating frequencies?",
+        "o": [
+            "Delete every row with any blank cell",
+            "Investigate the missing IDs and apply a documented cleaning rule",
+            "Replace all blank IDs with the same number",
+            "Calculate frequencies without checking records"
+        ],
+        "c": 1
+    },
+    {
+        "q": "2. A manager wants to compare customer satisfaction across four branches. Which analysis is the most direct starting point for a categorical rating summary?",
+        "o": [
+            "Frequency distribution for each rating category",
+            "A regression using branch names as numeric values",
+            "A time-series forecast",
+            "A calculation of the grand total only"
+        ],
+        "c": 0
+    },
+    {
+        "q": "3. A dataset contains customer age, branch, and satisfaction category. Which variable is categorical?",
+        "o": [
+            "Age in years",
+            "Number of purchases",
+            "Branch",
+            "Monthly spending"
+        ],
+        "c": 2
+    },
+    {
+        "q": "4. A statistical package reports a result that seems inconsistent with the source spreadsheet. What is the best first step?",
+        "o": [
+            "Change the result to match expectations",
+            "Check variable definitions, coding, and imported values",
+            "Remove the observations with unusual results",
+            "Use a different chart color"
+        ],
+        "c": 1
+    },
+    {
+        "q": "5. A team needs to repeat the same analysis every month. Which practice improves reproducibility?",
+        "o": [
+            "Save only a screenshot of the final chart",
+            "Record the steps, settings, and data version used",
+            "Rename variables differently each month",
+            "Manually retype all calculated results"
+        ],
+        "c": 1
+    },
+    {
+        "q": "6. A shop wants to identify whether advertising spending is associated with weekly sales. Which tool is most relevant for an initial examination?",
+        "o": [
+            "A scatter plot and correlation analysis",
+            "A pie chart of employee names",
+            "A word processor spelling check",
+            "A file compression utility"
+        ],
+        "c": 0
+    },
+    {
+        "q": "7. Why should a variable's measurement level be identified before selecting an analysis?",
+        "o": [
+            "It determines the computer's processing speed",
+            "It helps determine which summaries and statistical procedures are appropriate",
+            "It guarantees a significant result",
+            "It removes the need to inspect data"
+        ],
+        "c": 1
+    },
+    {
+        "q": "8. A student enters the values 12, 15, and 150 for three daily sales totals, but the last value may be a typing error. What is the best response?",
+        "o": [
+            "Delete 150 immediately",
+            "Replace 150 with 15",
+            "Verify the value against the original record before deciding",
+            "Keep it because software accepts it"
+        ],
+        "c": 2
+    },
+    {
+        "q": "9. Which statement best describes the role of statistical software?",
+        "o": [
+            "It makes research decisions without human judgment",
+            "It processes data according to selected methods, while users interpret the output",
+            "It guarantees that collected data are unbiased",
+            "It automatically proves cause and effect"
+        ],
+        "c": 1
+    },
+    {
+        "q": "10. A report must be updated using new data while keeping the same analysis steps. Which approach is most efficient?",
+        "o": [
+            "Use a saved analysis syntax or documented workflow",
+            "Rebuild every table manually",
+            "Copy last month's results into the new report",
+            "Remove the date field"
+        ],
+        "c": 0
+    },
+    {
+        "type": "section",
+        "title": "Topic 2: Data Types, Sampling, and Descriptive Statistics",
+        "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
+        "paragraphs": [
+            "A sound analysis begins with understanding variables, populations, samples, and the limitations of descriptive measures. The choice of statistic should reflect the data and research purpose."
+        ]
+    },
+    {
+        "q": "11. A college has 2,400 students and selects 240 students using a random-number procedure. What is the sample?",
+        "o": [
+            "All 2,400 students",
+            "The 240 selected students",
+            "Only students who completed the survey",
+            "The number 2,400"
+        ],
+        "c": 1
+    },
+    {
+        "q": "12. A survey asks students to choose their department from a list. What type of variable is department?",
+        "o": [
+            "Nominal categorical",
+            "Continuous numerical",
+            "Ordinal numerical",
+            "Ratio measurement"
+        ],
+        "c": 0
+    },
+    {
+        "q": "13. Five test scores are 60, 65, 70, 75, and 100. Which measure is most affected by the unusually high score?",
+        "o": [
+            "Median",
+            "Mode",
+            "Mean",
+            "Minimum"
+        ],
+        "c": 2
+    },
+    {
+        "q": "14. A dataset has values 4, 7, 7, 9, and 13. What is the median?",
+        "o": [
+            "7",
+            "8",
+            "9",
+            "13"
+        ],
+        "c": 0
+    },
+    {
+        "q": "15. A shop records payment methods as cash, card, or transfer. Which summary is most appropriate?",
+        "o": [
+            "Mean payment method",
+            "Frequency and percentage for each method",
+            "Standard deviation of payment labels",
+            "Range of payment methods"
+        ],
+        "c": 1
+    },
+    {
+        "q": "16. A sample is created by surveying only customers who visit the store on Saturday. What is the main concern?",
+        "o": [
+            "The sample may not represent customers who visit on other days",
+            "The sample is automatically too large",
+            "The data cannot contain categories",
+            "The mean cannot be calculated"
+        ],
+        "c": 0
+    },
+    {
+        "q": "17. A set of values has a mean of 18 and a median of 12. Which pattern may explain this difference?",
+        "o": [
+            "A few unusually large values pull the mean upward",
+            "Every value is exactly 12",
+            "The data contain no numerical values",
+            "The mode must be 18"
+        ],
+        "c": 0
+    },
+    {
+        "q": "18. A class has 20 students; 5 received an A grade. What percentage received an A?",
+        "o": [
+            "5%",
+            "20%",
+            "25%",
+            "40%"
+        ],
+        "c": 2
+    },
+    {
+        "q": "19. Which statement about a population and a sample is accurate?",
+        "o": [
+            "A sample must contain every member of the population",
+            "A population is the full group of interest; a sample is a subset",
+            "A population is always smaller than its sample",
+            "A sample and population are interchangeable terms"
+        ],
+        "c": 1
+    },
+    {
+        "q": "20. A variable records satisfaction as very dissatisfied, dissatisfied, neutral, satisfied, and very satisfied. What is its measurement level?",
+        "o": [
+            "Nominal",
+            "Ordinal",
+            "Interval",
+            "Ratio"
+        ],
+        "c": 1
+    },
+    {
+        "type": "section",
+        "title": "Topic 3: Spreadsheet Data Management",
+        "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85",
+        "paragraphs": [
+            "Spreadsheet analysis requires structured data, appropriate references, consistent formats, and careful preparation. Sorting, filtering, and validation help reduce errors before analysis."
+        ]
+    },
+    {
+        "q": "21. A spreadsheet contains one row per customer. Which structure is best for analysis?",
+        "o": [
+            "Put all customers in one cell separated by commas",
+            "Use one row per customer and one column per variable",
+            "Place each variable on a separate worksheet with no ID",
+            "Merge cells across customer records"
+        ],
+        "c": 1
+    },
+    {
+        "q": "22. You need to sort sales from highest to lowest without separating names from their sales. What should you select?",
+        "o": [
+            "Only the sales column",
+            "The entire data range or table",
+            "Only the header row",
+            "A blank column"
+        ],
+        "c": 1
+    },
+    {
+        "q": "23. Cell D2 contains =B2*C2. When copied to D3, what does the relative-reference formula become?",
+        "o": [
+            "=B2*C2",
+            "=B3*C3",
+            "=$B$2*$C$2",
+            "=B3*C2"
+        ],
+        "c": 1
+    },
+    {
+        "q": "24. A column contains dates in mixed formats, causing sorting errors. What is the best correction?",
+        "o": [
+            "Convert entries to a consistent date format",
+            "Sort the dates as text only",
+            "Delete the year from every date",
+            "Change the column heading"
+        ],
+        "c": 0
+    },
+    {
+        "q": "25. A user wants to display only records for the Marketing department while keeping all records in the worksheet. Which feature should be used?",
+        "o": [
+            "Delete other departments",
+            "Filter the department column",
+            "Merge the department cells",
+            "Use Find and Replace to remove names"
+        ],
+        "c": 1
+    },
+    {
+        "q": "26. Which cell reference remains fixed when a formula is copied to another cell?",
+        "o": [
+            "A1",
+            "A$1 only fixes the row",
+            "$A$1",
+            "A1:A5"
+        ],
+        "c": 2
+    },
+    {
+        "q": "27. A data-validation rule should restrict an age field to values from 15 through 70. Which setting is appropriate?",
+        "o": [
+            "Text length greater than 70",
+            "Whole number between 15 and 70",
+            "Date before 15",
+            "Any value with a warning"
+        ],
+        "c": 1
+    },
+    {
+        "q": "28. Why is a unique customer ID useful in a dataset?",
+        "o": [
+            "It makes every customer's spending equal",
+            "It helps identify records and detect duplicate entries",
+            "It replaces all other variables",
+            "It automatically removes missing values"
+        ],
+        "c": 1
+    },
+    {
+        "q": "29. A worksheet has blank rows between records. What is a likely risk during analysis?",
+        "o": [
+            "Some procedures may omit or misread records if the data range is selected incorrectly",
+            "The workbook becomes read-only",
+            "All formulas change to text",
+            "The file automatically becomes corrupted"
+        ],
+        "c": 0
+    },
+    {
+        "q": "30. A sales column stores numbers as text. What problem can this cause?",
+        "o": [
+            "Numeric calculations and sorting may not work as expected",
+            "The worksheet cannot be renamed",
+            "Charts always become pie charts",
+            "The values automatically become percentages"
+        ],
+        "c": 0
+    },
+    {
+        "type": "section",
+        "title": "Topic 4: Formulas, Functions, and Statistical Calculations",
+        "image": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=85",
+        "paragraphs": [
+            "Spreadsheet functions can summarize and evaluate datasets. Relative and absolute references behave differently when formulas are copied, so formula design must be checked carefully."
+        ]
+    },
+    {
+        "q": "31. Cells B2:B6 contain 12, 15, 18, 20, and 25. What does =AVERAGE(B2:B6) return?",
+        "o": [
+            "16",
+            "18",
+            "20",
+            "90"
+        ],
+        "c": 1
+    },
+    {
+        "q": "32. Which formula calculates the number of non-empty cells in A2:A20, including text entries?",
+        "o": [
+            "=COUNT(A2:A20)",
+            "=COUNTA(A2:A20)",
+            "=SUM(A2:A20)",
+            "=AVERAGE(A2:A20)"
+        ],
+        "c": 1
+    },
+    {
+        "q": "33. In a copied formula, the reference $B$2 is used. What happens when the formula is filled down one row?",
+        "o": [
+            "It changes to B3",
+            "It changes to $B$3",
+            "It remains $B$2",
+            "It changes to C2"
+        ],
+        "c": 2
+    },
+    {
+        "q": "34. A department's monthly sales are in C2:C13. Which formula finds the smallest monthly sales value?",
+        "o": [
+            "=MAX(C2:C13)",
+            "=MIN(C2:C13)",
+            "=COUNT(C2:C13)",
+            "=SUM(C2:C13)"
+        ],
+        "c": 1
+    },
+    {
+        "q": "35. A student calculates a percentage by dividing 45 by 60. What is the result?",
+        "o": [
+            "45%",
+            "60%",
+            "75%",
+            "105%"
+        ],
+        "c": 2
+    },
+    {
+        "q": "36. The formula =SUM(B2:B5) returns 0 although visible entries appear in the cells. What should be checked first?",
+        "o": [
+            "Whether the entries are stored as text rather than numbers",
+            "Whether the font is bold",
+            "Whether the sheet tab is colored",
+            "Whether the file name contains spaces"
+        ],
+        "c": 0
+    },
+    {
+        "q": "37. A business gives a 10% discount on a price in A2. Which formula calculates the discounted price?",
+        "o": [
+            "=A2*10%",
+            "=A2-(A2*10%)",
+            "=A2+10",
+            "=10/A2"
+        ],
+        "c": 1
+    },
+    {
+        "q": "38. A dataset has 30 numeric entries. Which formula counts numeric cells in A2:A31?",
+        "o": [
+            "=COUNTA(A2:A31)",
+            "=COUNT(A2:A31)",
+            "=SUM(A2:A31)",
+            "=MAX(A2:A31)"
+        ],
+        "c": 1
+    },
+    {
+        "q": "39. What is the result of =MAX(14, 22, 9, 18)-MIN(14, 22, 9, 18)?",
+        "o": [
+            "9",
+            "13",
+            "18",
+            "22"
+        ],
+        "c": 1
+    },
+    {
+        "q": "40. A formula should always refer to the tax rate stored in cell F1, even when copied down. Which reference should be used?",
+        "o": [
+            "F1",
+            "F$1",
+            "$F$1",
+            "$F1"
+        ],
+        "c": 2
+    },
+    {
+        "type": "section",
+        "title": "Topic 5: Selecting and Interpreting Charts",
+        "image": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85",
+        "paragraphs": [
+            "Effective data presentation matches the chart to the analytical purpose. Readers should be able to compare categories, identify trends, and interpret proportions without misleading design choices."
+        ]
+    },
+    {
+        "q": "41. A manager wants to compare sales totals for five product categories in one month. Which chart is most suitable?",
+        "o": [
+            "Clustered column chart",
+            "Line chart with daily dates",
+            "Scatter plot of unrelated measurements",
+            "Pie chart with one slice per transaction"
+        ],
+        "c": 0
+    },
+    {
+        "q": "42. A line chart shows monthly revenue from January to December. What does the horizontal axis usually represent?",
+        "o": [
+            "Revenue amount",
+            "Month or time period",
+            "Profit margin only",
+            "Product description"
+        ],
+        "c": 1
+    },
+    {
+        "q": "43. A pie chart has categories that add up to 125%. What should be checked?",
+        "o": [
+            "Whether categories overlap or the percentages use an incorrect denominator",
+            "Whether the chart title is centered",
+            "Whether the legend is on the right",
+            "Whether the slices use similar colors"
+        ],
+        "c": 0
+    },
+    {
+        "q": "44. Two branches have very different sales volumes. Which presentation helps compare both total sales and monthly trends?",
+        "o": [
+            "A single decorative image",
+            "Separate trend lines or clearly labeled small-multiple charts",
+            "A pie chart with no labels",
+            "A table containing only branch names"
+        ],
+        "c": 1
+    },
+    {
+        "q": "45. A bar chart's vertical axis begins at 95 instead of zero, making small differences look large. What is the concern?",
+        "o": [
+            "The chart may exaggerate differences between categories",
+            "The chart will always show incorrect labels",
+            "The chart becomes a scatter plot",
+            "The data are automatically normalized"
+        ],
+        "c": 0
+    },
+    {
+        "q": "46. Which chart is most appropriate for examining the relationship between advertising cost and sales revenue across stores?",
+        "o": [
+            "Scatter plot",
+            "Pie chart",
+            "Stacked area chart of names",
+            "One-column frequency table"
+        ],
+        "c": 0
+    },
+    {
+        "q": "47. A chart contains three series but no legend. What information is missing?",
+        "o": [
+            "The meaning of each series or color",
+            "The spreadsheet file name",
+            "The number of worksheets",
+            "The calculation method for the mean"
+        ],
+        "c": 0
+    },
+    {
+        "q": "48. A report compares the percentage distribution of five expense categories. Which chart could communicate the composition clearly?",
+        "o": [
+            "Pie chart or 100% stacked bar chart",
+            "Scatter plot with no grouping",
+            "Line chart with arbitrary dates",
+            "Histogram of category names"
+        ],
+        "c": 0
+    },
+    {
+        "q": "49. Why should a chart include a clear title and axis labels?",
+        "o": [
+            "They identify the subject and units or categories being displayed",
+            "They make the data values statistically significant",
+            "They replace the need for accurate data",
+            "They prevent all interpretation errors"
+        ],
+        "c": 0
+    },
+    {
+        "q": "50. A time series contains daily website visits with strong day-to-day variation. Which chart can help show the overall trend?",
+        "o": [
+            "Line chart with an appropriate time scale",
+            "Pie chart with one slice per day",
+            "A table sorted alphabetically",
+            "A doughnut chart of dates"
+        ],
+        "c": 0
+    },
+    {
+        "type": "section",
+        "title": "Topic 6: Data Quality, Interpretation, and Reporting",
+        "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85",
+        "paragraphs": [
+            "Reliable statistical reporting depends on checking missing values, duplicates, outliers, source records, and chart scales. Conclusions should be supported by the evidence and communicated transparently."
+        ]
+    },
+    {
+        "q": "51. A dataset contains the same transaction ID twice. What should an analyst do before removing one record?",
+        "o": [
+            "Check whether it is a true duplicate or two legitimate entries",
+            "Delete both records immediately",
+            "Change one ID at random",
+            "Ignore the duplication in every analysis"
+        ],
+        "c": 0
+    },
+    {
+        "q": "52. A survey has 8 missing income values out of 200 responses. What should be reported?",
+        "o": [
+            "That there are no missing values",
+            "The number or proportion missing and how they were handled",
+            "Only the highest income value",
+            "A replacement value without explanation"
+        ],
+        "c": 1
+    },
+    {
+        "q": "53. A report claims that advertising caused sales to increase because both rose during the same month. What is the main flaw?",
+        "o": [
+            "Correlation alone does not establish causation",
+            "Sales cannot be measured monthly",
+            "Advertising is always categorical",
+            "A chart cannot display two variables"
+        ],
+        "c": 0
+    },
+    {
+        "q": "54. A graph uses different vertical-axis scales for two branches. What is essential for a fair comparison?",
+        "o": [
+            "Clearly disclose the scales and use comparable scales when appropriate",
+            "Remove both axis labels",
+            "Hide the smaller branch",
+            "Use different units without explanation"
+        ],
+        "c": 0
+    },
+    {
+        "q": "55. A researcher finds one unusually high value. Which statement is the best practice?",
+        "o": [
+            "Automatically delete it as an error",
+            "Investigate its source and assess its effect before deciding how to handle it",
+            "Replace it with the mean",
+            "Hide it from the report"
+        ],
+        "c": 1
+    },
+    {
+        "q": "56. Which file-management practice best supports auditability?",
+        "o": [
+            "Overwrite the only original file after each edit",
+            "Keep a protected raw-data copy and save documented working versions",
+            "Use filenames such as final-final-new",
+            "Store data only in temporary folders"
+        ],
+        "c": 1
+    },
+    {
+        "q": "57. A report gives a mean but does not state the unit of measurement. Why is this a problem?",
+        "o": [
+            "Readers may not know what the numerical result represents",
+            "The mean cannot be calculated without a chart",
+            "The data become categorical",
+            "The report automatically becomes invalid"
+        ],
+        "c": 0
+    },
+    {
+        "q": "58. A student reports a 12% increase, but the starting value was 50 and the ending value was 56. Is the claim accurate?",
+        "o": [
+            "Yes, because the increase is 6 units",
+            "Yes, because 56 is 12% of 50",
+            "No, the increase is 6 units, which is 12% of 50",
+            "No, the increase is 6%, not 12%"
+        ],
+        "c": 2
+    },
+    {
+        "q": "59. A report includes only results that support the writer's opinion. Which principle is violated?",
+        "o": [
+            "Objective and transparent reporting",
+            "Consistent cell formatting",
+            "Random sampling",
+            "Data encryption"
+        ],
+        "c": 0
+    },
+    {
+        "q": "60. Before sharing a workbook containing customer information, what should be considered?",
+        "o": [
+            "Whether personal or confidential data should be removed or access restricted",
+            "Whether the chart has enough colors",
+            "Whether every sheet has the same tab color",
+            "Whether the file is sorted alphabetically"
+        ],
+        "c": 0
+    }
+];
+
+const qDiv = document.getElementById("questions");
+let userAnswers = [];
+let questionIndices = [];
+
+let qCounter = 0;
+let currentGridContainer = null;
+
+questions.forEach((item) => {
+    if (item.type === "section") {
+        currentGridContainer = null;
+        
+        let sec = document.createElement("div");
+        sec.className = "section-card";
+        
+        let headerHtml = `<div class="passage-header"><h3>${item.title}</h3></div>`;
+        if(item.image) {
+            headerHtml += `<div class="passage-img-container"><img src="${item.image}" alt="${item.title}" class="passage-img"></div>`;
+        }
+        
+        let pText = `<div class="reading-passage-text">`;
+        item.paragraphs.forEach(p => {
+            pText += `<p>${p}</p>`;
+        });
+        pText += `</div>`;
+        
+        sec.innerHTML = headerHtml + pText;
+        qDiv.appendChild(sec);
+    } else {
+        qCounter++;
+        let qIndex = qCounter - 1;
+        userAnswers[qIndex] = null;
+        questionIndices[qIndex] = item.c;
+
+        if (!currentGridContainer) {
+            currentGridContainer = document.createElement("div");
+            currentGridContainer.className = "questions-grid";
+            qDiv.appendChild(currentGridContainer);
+        }
+
+        let box = document.createElement("div");
+        box.className = "question";
+        box.id = `q_box_${qIndex}`;
+        box.innerHTML = `<div class="question-title">${item.q}</div>`;
+        
+        let choiceWrapper = document.createElement("div");
+        item.o.forEach((opt, idx) => {
+            let d = document.createElement("div");
+            d.className = "choice";
+            d.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+            
+            d.onclick = () => {
+                if (examFrozen && restrictionsActive) return;
+                
+                if (box.classList.contains("locked")) return;
+                
+                userAnswers[qIndex] = idx;
+                d.classList.add("selected");
+                box.classList.add("locked");
+            };
+            choiceWrapper.appendChild(d);
+        });
+        box.appendChild(choiceWrapper);
+        currentGridContainer.appendChild(box);
+    }
+});
+
+function calculateScore() {
+    let raw = 0;
+    userAnswers.forEach((ans, i) => {
+        if (ans === questionIndices[i]) {
+            raw++;
+        }
+    });
+    let weighted = (raw / 60 * 2.5).toFixed(2);
+    return { raw, weighted };
+}
+
+function submitExam(){
+    if (examSubmitted) return;
+
+    const studentName = document.getElementById("studentName").value.trim();
+    const studentId = document.getElementById("studentId").value.trim();
+    if (!studentName || !studentId) {
+        alert("Please enter your full name and Student ID Number before submitting the quiz.");
+        return;
+    }
+
+    examSubmitted = true;
+    const { raw, weighted } = calculateScore();
+
+    // Save the latest attempt for this student and quiz to the shared grading record.
+    // The attendance/grading page reads this same key and uses the latest weighted score.
+    const storageKey = "cpvc_stat_software_quiz_scores";
+    let quizRecords = {};
+    try {
+        quizRecords = JSON.parse(localStorage.getItem(storageKey) || "{}") || {};
+    } catch (error) {
+        quizRecords = {};
+    }
+    if (!quizRecords[studentId]) quizRecords[studentId] = {};
+    const quizKey = "quiz2";
+    const previousAttempts = Number(quizRecords[studentId][quizKey]?.attempts || 0);
+    quizRecords[studentId][quizKey] = {
+        studentId,
+        studentName,
+        raw: Number(raw),
+        maxRaw: 60,
+        weighted: Math.min(2.5, Math.max(0, Number(weighted) || 0)),
+        maxWeighted: 2.5,
+        attempts: previousAttempts + 1,
+        submittedAt: new Date().toISOString()
+    };
+    localStorage.setItem(storageKey, JSON.stringify(quizRecords));
+
+    document.querySelectorAll('.choice').forEach(el => el.style.pointerEvents = 'none');
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = `
+        <h2 style="color:var(--accent); margin-bottom:10px;">EXAM SUBMITTED SUCCESSFULLY</h2>
+        <p style="font-size:18px; margin-bottom:8px;">Thank you for completing the examination.</p>
+        <div style="font-size:22px; font-weight:bold; margin-top:12px; color:#fff;">
+            Raw Score: ${raw} / 60<br>
+            2.5% Weighted Score: <span style="color:var(--accent);">${weighted} / 2.5</span>
+        </div>
+        <p style="margin-top:12px;color:#86efac;">Your Quiz 2 score has been saved to the Statistical Software Packages grading system.</p>
+    `;
+
+    resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+    setTimeout(() => {
+        document.getElementById("retakeModalOverlay").style.display = "flex";
+    }, 600);
+}
+
+function triggerCertificatePrint() {
+    if (!examSubmitted) {
+        alert("Please submit and finish the examination before saving the certificate.");
+        return;
+    }
+    const nameInput = document.getElementById("studentName").value.trim();
+    const idInput = document.getElementById("studentId").value.trim();
+    
+    const { raw, weighted } = calculateScore();
+
+    document.getElementById("certStudentName").innerText = nameInput !== "" ? nameInput : "Student Name";
+    document.getElementById("certStudentId").innerText = idInput !== "" ? idInput : "N/A";
+    document.getElementById("certRawScore").innerText = raw;
+    document.getElementById("certWeightedScore").innerText = weighted;
+    document.getElementById("certDate").innerText = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+    window.print();
+}
+
+function closeRetakeModal() {
+    document.getElementById("retakeModalOverlay").style.display = "none";
+}
+
+function retakeExamWithoutRestrictions() {
+    examSubmitted = false;
+    restrictionsActive = false;
+    
+    examFrozen = false;
+    document.body.classList.remove("freeze");
+    document.getElementById("securityOverlay").style.display = "none";
+    document.getElementById("retakeModalOverlay").style.display = "none";
+    document.getElementById("result").style.display = "none";
+
+    userAnswers = new Array(60).fill(null);
+    document.querySelectorAll('.question').forEach(q => {
+        q.classList.remove('locked');
+    });
+    document.querySelectorAll('.choice').forEach(c => {
+        c.classList.remove('selected');
+        c.style.pointerEvents = 'auto';
+        c.style.opacity = '1';
+    });
+
+    timeLeft = 3600;
+
+    alert("Restrictions have been removed! You can now retake the exam freely.");
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+<script>
+/* ===============================
+   STRICT EXAM SECURITY SYSTEM
+================================ */
+
+window.addEventListener("beforeunload", function (e) {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+    e.returnValue = "Exam in progress. Leaving will submit your exam.";
+});
+
+["copy","paste","cut","contextmenu"].forEach(event=>{
+    document.addEventListener(event,e=>{
+        if (!restrictionsActive) return;
+        e.preventDefault();
+        alert("Action disabled during examination.");
+    });
+});
+
+document.addEventListener("selectstart", e => {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+});
+
+let examLocked = false;
+
+function securityViolation(message){
+    if (!restrictionsActive || examLocked) return;
+    examLocked = true;
+
+    alert(message + "\nYour exam will be submitted.");
+
+    submitExam();
+}
+
+document.addEventListener("visibilitychange", function(){
+    if (!restrictionsActive) return;
+    if (document.hidden) {
+        securityViolation("You left the exam window!");
+    }
+});
+
+let touchStartY = 0;
+document.addEventListener("touchstart", e=>{
+    if (!restrictionsActive) return;
+    touchStartY = e.touches[0].clientY;
+});
+
+document.addEventListener("touchmove", e=>{
+    if (!restrictionsActive) return;
+    let touchMoveY = e.touches[0].clientY;
+    if(Math.abs(touchMoveY - touchStartY) > 120){
+        securityViolation("Gesture detected!");
+    }
+});
+
+document.addEventListener('gesturestart', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gesturechange', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gestureend', e => { if (restrictionsActive) e.preventDefault(); });
+
+</script>
+
+<audio id="alarmSound" loop>
+    <source src="https://image2url.com/r2/default/audio/1769311028308-f1317f8e-a263-48aa-b094-95803b516508.mp3" type="audio/mpeg">
+</audio>
+
+<div id="securityOverlay">
+    <h1>⚠ EXAM VIOLATION DETECTED ⚠<br>
+    SCREENSHOT AND COPY PASTE ARE NOT ALLOWED</h1>
+</div>
+
+<script>
+/* ===============================
+   MAXIMUM EXAM SECURITY SYSTEM
+================================ */
+
+let examFrozen = false;
+
+function freezeExam(reason){
+    if (!restrictionsActive || examFrozen) return;
+    examFrozen = true;
+
+    document.body.classList.add("freeze");
+    document.getElementById("securityOverlay").style.display="flex";
+
+    const alarm=document.getElementById("alarmSound");
+    alarm.volume=1;
+    alarm.play().catch(()=>{});
+
+    alert(reason + "\nExam will be submitted automatically.");
+
+    setTimeout(()=>{
+        submitExam();
+    },3000);
+}
+
+</script>
+
+</body>
+</html>
